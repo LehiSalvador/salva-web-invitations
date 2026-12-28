@@ -1,18 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="128" height="128">
   <title>SalvaOps</title>
   <defs>
-    <linearGradient id="salvaops-tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1F2735"/>
-      <stop offset="1" stop-color="#0B0F15"/>
+    <linearGradient id="frame-top-right-turn-fill" gradientUnits="userSpaceOnUse" x1="510.16" y1="31.16" x2="565.37" y2="139.52">
+      <stop offset="0.03" stop-color="#0347C9"/>
+      <stop offset="0.28" stop-color="#0247C6"/>
+      <stop offset="0.66" stop-color="#024ACC"/>
+      <stop offset="0.97" stop-color="#0359DD"/>
     </linearGradient>
-    <linearGradient id="salvaops-core" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6385B2"/>
-      <stop offset="1" stop-color="#28405F"/>
+    <linearGradient id="frame-top-right-side-fill" gradientUnits="userSpaceOnUse" x1="554.35" y1="137.17" x2="603.91" y2="289.71">
+      <stop offset="0.03" stop-color="#045EDF"/>
+      <stop offset="0.53" stop-color="#0573F5"/>
+      <stop offset="0.97" stop-color="#057BF8"/>
+    </linearGradient>
+    <linearGradient id="frame-bottom-left-turn-fill" gradientUnits="userSpaceOnUse" x1="77.02" y1="498.26" x2="133.44" y2="608.97">
+      <stop offset="0.03" stop-color="#0247CA"/>
+      <stop offset="0.16" stop-color="#0143C0"/>
+      <stop offset="0.84" stop-color="#0343C2"/>
+      <stop offset="0.97" stop-color="#0742BB"/>
+    </linearGradient>
+    <linearGradient id="frame-bottom-left-side-fill" gradientUnits="userSpaceOnUse" x1="53.89" y1="365.33" x2="69.64" y2="515.16">
+      <stop offset="0.03" stop-color="#0268EC"/>
+      <stop offset="0.41" stop-color="#0265E9"/>
+      <stop offset="0.47" stop-color="#0662E8"/>
+      <stop offset="0.97" stop-color="#0355DB"/>
+    </linearGradient>
+    <linearGradient id="dark-fold-fill" gradientUnits="userSpaceOnUse" x1="201.58" y1="254.28" x2="344.59" y2="413.11">
+      <stop offset="0.03" stop-color="#032F92"/>
+      <stop offset="0.28" stop-color="#0243B9"/>
+      <stop offset="0.47" stop-color="#0146BF"/>
+      <stop offset="0.59" stop-color="#0143BA"/>
+      <stop offset="0.91" stop-color="#032D86"/>
+      <stop offset="0.97" stop-color="#062B85"/>
+    </linearGradient>
+    <linearGradient id="middle-blue-fill" gradientUnits="userSpaceOnUse" x1="283.89" y1="230.86" x2="440.68" y2="372.04">
+      <stop offset="0.03" stop-color="#0C7CFB"/>
+      <stop offset="0.16" stop-color="#0A83FC"/>
+      <stop offset="0.53" stop-color="#0780FB"/>
+      <stop offset="0.78" stop-color="#0473F3"/>
+      <stop offset="0.97" stop-color="#045FE5"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="126" height="126" rx="30" fill="url(#salvaops-tile)" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.5"/>
-  <path d="M72.47 30.04A35 35 0 0 1 97.64 73.65M89.18 88.31A35 35 0 0 1 38.82 88.31M30.36 73.65A35 35 0 0 1 55.53 30.04" fill="none" stroke="#748299" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M64 47L64 38.5M78.72 72.5L86.08 76.75M49.28 72.5L41.92 76.75" fill="none" stroke="#516077" stroke-width="4" stroke-linecap="round"/>
-  <g fill="#0D1219" stroke="#BFCBDB" stroke-width="4"><circle cx="64" cy="29" r="7.5"/><circle cx="94.31" cy="81.5" r="7.5"/><circle cx="33.69" cy="81.5" r="7.5"/></g>
-  <rect x="52.5" y="52.5" width="23" height="23" rx="5.5" transform="rotate(45 64 64)" fill="url(#salvaops-core)" stroke="#CDD8E6" stroke-width="2.5"/>
+  <path id="frame-top-right-turn" fill="url(#frame-top-right-turn-fill)" d="M514.17 20 L515.96 20 L606.05 113.81 L606.05 115.59 L551.44 153.9 L551.44 152.12 L485.27 82.6 L483.48 82.6 Z"/>
+  <path id="frame-top-right-side" fill="url(#frame-top-right-side-fill)" d="M606.05 113.81 L606.05 295.32 L551.44 295.32 L551.44 152.12 Z"/>
+  <path id="frame-top-left" fill="#36D1FE" d="M127.76 20 L515.96 20 L485.27 82.6 L151.13 82.6 L90.73 144.57 L90.73 295.32 L33.95 295.32 L33.95 113.94 Z"/>
+  <path id="frame-bottom-left-turn" fill="url(#frame-bottom-left-turn-fill)" d="M33.95 526.27 L33.95 524.49 L90.73 484.52 L90.73 486.3 L162.63 555.63 L164.42 555.63 L127.88 620 L126.1 620 Z"/>
+  <path id="frame-bottom-left-side" fill="url(#frame-bottom-left-side-fill)" d="M33.95 362.05 L90.73 362.05 L90.73 486.3 L33.95 526.27 Z"/>
+  <path id="frame-bottom-right" fill="#36D1FE" d="M551.44 362.05 L606.05 362.05 L606.05 525.91 L511.98 620 L126.1 620 L162.63 555.63 L485.43 555.63 L551.44 490.7 Z"/>
+  <path id="dark-fold" fill="url(#dark-fold-fill)" d="M289.55 208.05 C266.26 210.06 235.6 219.95 211.9 238.22 C194.93 251.37 183.9 267.08 178.19 281.27 C165.43 313.74 181.4 341.99 200.1 350.28 C211.09 355.93 224.98 360.97 243.22 364.91 C269.36 370.57 287.68 370.42 333.23 372.01 C335.66 372.09 398.89 369 394.16 399 C394.1 399.38 394.03 399.76 393.96 400.13 C402.32 364.01 358.16 339.52 324.71 319.99 C284.39 296.48 254 277.04 255.08 236.43 C255.09 236.29 255.1 236.14 255.12 236 C256.64 218.23 269.17 210.98 289.55 208.05 Z"/>
+  <path id="lower-blue" fill="#0883FC" d="M183.33 514.31 L255.86 426.79 L327.05 426.75 C337.16 426.75 350.7 426.84 363.01 424.44 C377.43 420.28 402.19 410.94 426.43 389.62 C435.79 381.43 444.75 370.58 450.18 360.71 C470.32 324.81 448.46 295.58 439.76 288.93 C465.44 304.44 478.48 324.65 485.44 338.11 C500.26 366.77 504.07 402.56 491.69 435.05 C479.46 467.13 458.67 483.69 439.8 494.7 C403.95 515.62 355.14 514.43 345.49 514.43 L183.33 514.31 Z"/>
+  <path id="middle-blue" fill="url(#middle-blue-fill)" d="M255.08 236.43 C253.82 256.29 284.08 261.88 300.58 263.12 C347.67 266.64 386.83 261.36 431.99 284.6 C434.7 285.99 437.29 287.44 439.76 288.93 C449.61 294.88 472.1 324.69 451.74 361.57 C446.19 371.64 437.1 382.63 427.61 390.96 C403.09 412.48 377.9 421.53 363.01 424.44 C377.94 421.52 391.04 414.95 393.96 400.13 C400.87 365.04 357.15 340.99 323.81 321.53 C283.31 297.89 252.45 277.92 255.08 236.43 Z"/>
+  <path id="upper-tip" fill="#0883FC" d="M455.88 124.1 L458.49 124.1 L490.38 155.83 L443.75 205.76 L386.33 205.76 Z"/>
+  <path id="upper-light" fill="#39D4FD" d="M457.66 124.1 L326.54 124.16 C311.55 124.16 277.55 122.49 243.31 132.74 C220.06 139.7 194.03 152.2 173.56 174.59 C153.13 196.94 143.24 222.66 142.21 250.12 C141.14 278.67 149.68 305.68 169.31 326.81 C176.86 334.95 186.14 343.11 200.1 350.28 C182.52 341.24 167.2 313.54 179.85 281.93 C185.4 268.03 196.25 252.57 212.99 239.63 C236.38 221.55 266.65 211.34 289.55 208.05 C301.17 206.38 315.34 206.12 331.48 206.12 L388.12 205.76 Z"/>
+  <path id="lower-tip" fill="#39D4FD" d="M255.86 426.79 L183.33 514.31 L179.58 514.31 L145.45 481.5 L193.01 426.79 Z"/>
 </svg>
