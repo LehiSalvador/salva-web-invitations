@@ -1,42 +1,140 @@
 import type { Metadata } from "next";
+import { LegalPage, LegalTable, PrivacyMail } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Política de privacidad de SalvaOps | Salva Systems",
-  description: "Aviso de privacidad de SalvaOps y sus integraciones.",
+  title: "Aviso de privacidad de SalvaOps",
+  description: "Qué datos maneja SalvaOps, dónde quedan, quién los recibe y cómo ejercer tus derechos.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/legal/salvaops/privacidad", languages: { es: "/legal/salvaops/privacidad", en: "/legal/salvaops/privacy" } },
 };
 
-const sections = [
-  { title: "3.1. Responsable e información de contacto", body: <>El responsable del tratamiento de datos personales vinculados con SalvaOps y, cuando estén habilitadas, sus integraciones con proveedores como Vercel es Lehi Salvador Rangel Cárdenas, que opera bajo el nombre comercial Salva Systems. Domicilio del responsable para efectos de privacidad: Indelpro 307, Corredor Industrial, Altamira, Tamaulipas, México. Correo electrónico para consultas y ejercicio de derechos: <a href="mailto:privacidad@salvasystems.site">privacidad@salvasystems.site</a>.
-
-Este aviso se refiere a los tratamientos realizados por SalvaOps y sus componentes de conexión, y a los datos técnicos estrictamente necesarios para servir estas páginas legales. No pretende sustituir los avisos de privacidad de otros productos o sitios de Salva Systems que realicen tratamientos distintos.</> },
-  { title: "3.2. Datos que pueden tratarse", body: <><p>Según las funciones que active la persona usuaria y las capacidades reales de cada integración, pueden tratarse las siguientes categorías:</p><ul><li>Identificadores de cuenta asociados a proveedores conectados: nombre de usuario, identificador, organización, team, permisos y otros datos que el proveedor devuelva legítimamente.</li><li>Identificadores y metadatos de recursos seleccionados: repositorio, Project, base de datos, entorno, proyecto remoto, alias y estado de conexión.</li><li>Credenciales técnicas o autorizaciones de integración: tokens manuales, tokens OAuth, tokens de renovación y referencias protegidas necesarias para efectuar las operaciones autorizadas. Estas credenciales son información confidencial y no deben publicarse.</li><li>Registros de seguridad y operación: identificadores de operaciones, fechas, respuestas normalizadas, errores técnicos, controles de autorización y evidencia mínima de diagnóstico.</li><li>Información de soporte que la persona usuaria decida aportar voluntariamente al solicitar asistencia.</li><li>Cuando la persona usuaria utiliza la autorización OAuth guiada, SalvaOps emplea un relay alojado en Vercel (https://salvaops-relay.vercel.app; región iad1). El relay recibe temporalmente el código de autorización y el state de la respuesta del proveedor; valida el state contra un hash y conserva el verificador PKCE sellado mientras se completa la autorización. La transacción caduca a los 15 minutos y el resultado OAuth se conserva sellado durante un máximo de 5 minutos. El relay no persiste tokens en claro: sella el resultado con una clave de cifrado protegida del hosting y lo vincula al hash de la clave del dispositivo; solo lo entrega al Broker autenticado para ese dispositivo mediante TLS. Una vez vencido su TTL, esos datos dejan de estar disponibles; los blobs sellados no consultados pueden permanecer físicamente hasta unas 26 horas, hasta el siguiente barrido diario, que elimina blobs con más de 2 horas. Los logs de acceso conservan la ruta sin la cadena de consulta, por lo que no incluyen el código ni el state; los eventos internos registran solo datos operativos mínimos.</li><li>El servidor que entrega estas páginas puede generar registros de seguridad, como fecha, ruta solicitada y dirección IP, según la configuración efectiva del hosting.</li></ul><p>SalvaOps no necesita pedir la contraseña principal de GitHub, Vercel o Supabase cuando la autorización se realiza mediante los mecanismos oficiales de estos proveedores. Tampoco se solicita entregar códigos de recuperación permanentes para enlazar una cuenta. La aplicación no está diseñada para solicitar categorías sensibles de datos personales con el fin de conectar los proveedores; si un Project contiene ese tipo de datos por decisión del usuario, su tratamiento queda sujeto a las medidas y obligaciones correspondientes.</p></> },
-  { title: "3.3. Finalidades del tratamiento", body: <><p>Los datos se utilizan en la medida necesaria para:</p><ul><li>Identificar cuentas y recursos autorizados y permitir su selección por Project.</li><li>Completar el proceso de inicio de sesión y autorización con los proveedores elegidos, cuando esa función esté disponible.</li><li>Guardar, renovar, verificar o revocar autorizaciones en los mecanismos efectivamente habilitados.</li><li>Ejecutar, registrar y verificar operaciones dentro de los permisos, recursos y entornos definidos.</li><li>Detectar accesos no autorizados, errores, expiraciones, conflictos de recursos y otros problemas operativos.</li><li>Dar soporte, atender solicitudes y cumplir obligaciones jurídicas aplicables.</li></ul><p>No se autoriza mediante este aviso utilizar credenciales de control para publicidad, elaborar perfiles comerciales ajenos a la finalidad de desarrollo o comercializar bases de datos personales. Cualquier finalidad secundaria que se incorpore en el futuro y requiera consentimiento se informará por separado, con las opciones legales de aceptación o rechazo que correspondan.</p></> },
-  { title: "3.4. Dónde se procesa y protege la información", body: <>La arquitectura de SalvaOps contempla un componente local de control (Broker) y un almacenamiento de credenciales protegido (Vault) que busca evitar la entrega directa de secretos de control a agentes de IA en operaciones ordinarias. El almacenamiento y las barreras de seguridad efectivas dependen de la instalación y versión utilizada. No se garantiza que toda información permanezca siempre en un único dispositivo: los proveedores externos reciben las solicitudes autorizadas y, cuando el usuario emplee el flujo OAuth, un componente de intermediación seguro podría procesar temporalmente los datos técnicos indispensables para completar la autorización.
-
-Salva Systems implementará medidas administrativas y técnicas proporcionales a los riesgos, que pueden incluir control de permisos, separación de credenciales, cifrado donde corresponda, registros restringidos y mecanismos de revocación. Ningún sistema conectado a internet ofrece seguridad absoluta. La persona usuaria debe mantener protegidos sus dispositivos, sus cuentas y sus factores de autenticación.
-
-Las funciones de autorización por OAuth mediante un relay remoto solo operarán cuando dicho componente se encuentre realmente habilitado y configurado. Desde el 11 de octubre de 2026 el relay está desplegado en Vercel y atiende las autorizaciones de Supabase y de Vercel. El relay solo procesa los datos técnicos indispensables descritos en el apartado 3.2.</> },
-  { title: "3.5. Comunicación y proveedores externos", body: <>Cuando la persona usuaria decide conectar un servicio y la función está disponible, SalvaOps puede comunicar a GitHub, Vercel, Supabase u otro proveedor autorizado los datos técnicos que sus APIs requieren para autenticar, consultar o ejecutar la operación solicitada. Esos proveedores actúan de acuerdo con sus propios términos y políticas, que conviene consultar antes de autorizar la conexión.
-
-Para recibir consultas de privacidad y soporte se utiliza actualmente ImprovMX como servicio de reenvío del correo del dominio hacia una bandeja Outlook administrada por el responsable. Los proveedores de correo participan en la transmisión, recepción y custodia de la correspondencia conforme a sus características y políticas aplicables. ImprovMX Free permite el reenvío entrante, no el envío SMTP desde los alias del dominio. Las respuestas pueden salir temporalmente desde otra dirección administrada por el responsable, que será visible para quien las reciba. También pueden intervenir otros proveedores tecnológicos de hospedaje, seguridad, correo o infraestructura para operar las funciones efectivamente disponibles. El responsable determinará, según el caso y la legislación, si cada tercero actúa como encargado, responsable independiente o receptor de una transferencia. Se informará y recabará consentimiento cuando resulte exigible. Una transmisión necesaria para cumplir la función autorizada no permite utilizar los datos para fines ajenos al servicio.</> },
-  { title: "3.6. Conservación y eliminación", body: <>La información se conservará únicamente mientras exista una finalidad legítima y por el periodo necesario para seguridad, cumplimiento normativo, operación, respaldo o solución de controversias. Las autorizaciones podrán permanecer activas mientras la persona usuaria mantenga la cuenta conectada y el proveedor las considere válidas, salvo que se revoquen o sustituyan. Los registros de operación y seguridad se conservarán conforme a las políticas técnicas reales de cada componente, documentadas y revisables.
-
-La eliminación o desconexión de una cuenta en SalvaOps puede no revocar una autorización directamente en el proveedor cuando tal función no esté disponible o haya fallado; en ese caso se informará cómo revocarla ante el proveedor. Eliminar datos del dispositivo no implica necesariamente eliminarlos de los sistemas de terceros, de respaldos sujetos a conservación o de registros que deban retenerse legalmente.</> },
-  { title: "3.7. Derechos de las personas titulares", body: <>Las personas titulares pueden solicitar, según la legislación aplicable, acceso a sus datos personales, rectificación, cancelación, oposición al tratamiento, revocación del consentimiento y limitación de usos no necesarios. En México, estos derechos incluyen los conocidos como ARCO.
-
-Las solicitudes se pueden presentar al correo <a href="mailto:privacidad@salvasystems.site">privacidad@salvasystems.site</a> con información suficiente para identificar a la persona titular, describir los datos y el derecho que desea ejercer, y proporcionar un medio para recibir la respuesta. Los correos se reenvían mediante ImprovMX a una bandeja Outlook administrada por el responsable. Actualmente, las respuestas pueden enviarse desde una dirección distinta de la dirección pública de recepción, por lo que la persona destinataria podría visualizar un remitente diferente. El responsable utilizará dicha respuesta para identificar el trámite y mantendrá la comunicación por el medio proporcionado por la persona titular. No se afirma que exista envío SMTP desde privacidad@salvasystems.site. El responsable podrá solicitar elementos razonablemente necesarios para verificar identidad o representación, procurando no recabar información excesiva. Cuando resulte aplicable la legislación mexicana de datos personales en posesión de particulares, la determinación se comunicará, por regla general, dentro de veinte días contados desde la recepción de la solicitud; si procede el ejercicio del derecho, este se hará efectivo dentro de los quince días siguientes. Los plazos podrán ampliarse únicamente en los supuestos y condiciones previstos por la ley.
-
-Las solicitudes relacionadas con datos que controla directamente un proveedor externo pueden requerir que la persona titular también contacte a dicho proveedor.</> },
-  { title: "3.8. Opciones para limitar el uso, consentimiento y revocación", body: <>La persona usuaria puede dejar de vincular nuevos recursos y solicitar la eliminación o desconexión de los que controle. Cuando una funcionalidad dependa de transmitir datos a un tercero, deshabilitar o revocar dicha autorización puede impedir que esa función siga operando. El responsable informará cuáles operaciones están disponibles desde SalvaOps y cuáles deben completarse en GitHub, Vercel o Supabase.
-
-Para oponerse a finalidades que legalmente admitan oposición o para revocar un consentimiento, la persona titular puede escribir a <a href="mailto:privacidad@salvasystems.site">privacidad@salvasystems.site</a>. La revocación no afecta retroactivamente tratamientos válidos ya efectuados ni obligaciones legales de conservación. No se condicionará una finalidad principal a aceptar finalidades secundarias que requieran consentimiento separado.</> },
-  { title: "3.9. Transferencias internacionales y uso de infraestructura", body: <>La utilización de proveedores tecnológicos internacionales puede suponer comunicaciones o tratamiento de información fuera de México. El responsable evaluará las garantías y obligaciones correspondientes a cada servicio realmente utilizado y comunicará las transferencias y solicitudes de consentimiento cuando la legislación lo exija. La ubicación efectiva del procesamiento puede variar conforme a las políticas y contratos de cada proveedor.</> },
-  { title: "3.10. Páginas legales, registros del sitio y tecnologías de seguimiento", body: <>Estas páginas legales son documentos informativos públicos. No requieren iniciar sesión ni proporcionar directamente datos personales para su lectura. El hosting puede registrar solicitudes técnicas necesarias para entregar el contenido y defender el sitio. Si la implementación real incorpora analítica, cookies no esenciales, publicidad o seguimiento adicional en estas rutas, ese tratamiento deberá identificarse y documentarse antes de habilitarlo; estas páginas no deben introducir nuevos sistemas de seguimiento por el solo hecho de existir.</> },
-  { title: "3.11. Cambios a esta política", body: <>El responsable podrá actualizar este aviso para reflejar cambios jurídicos, operativos o de proveedores. Publicará la fecha de vigencia de la versión actualizada y utilizará canales razonables para comunicar modificaciones relevantes. Cuando el tratamiento nuevo lo requiera, solicitará el consentimiento que resulte legalmente exigible.</> },
-  { title: "3.12. Información y contacto", body: <>Consultas, solicitudes ARCO y asuntos de privacidad: <a href="mailto:privacidad@salvasystems.site">privacidad@salvasystems.site</a>. Domicilio del responsable: Indelpro 307, Corredor Industrial, Altamira, Tamaulipas, México. Para las condiciones de uso del producto, consulte el <a href="/legal/salvaops/eula">Acuerdo de licencia de SalvaOps</a>.</> },
-];
-
 export default function PrivacyPage() {
-  return <main style={{maxWidth: "860px", margin: "0 auto", padding: "64px 24px", color: "#24231f", background: "#f5f2ea", fontFamily: "Arial, sans-serif", lineHeight: 1.7}}><a href="https://www.salvasystems.site" style={{color:"inherit"}}>Salva Systems</a><article><p>SalvaOps · Versión 1.0</p><h1>Política de privacidad y aviso de privacidad de SalvaOps</h1><p>Fecha de entrada en vigor: 10 de octubre de 2026.</p><p>Responsable: Lehi Salvador Rangel Cárdenas, nombre comercial Salva Systems.</p>{sections.map(section => <section key={section.title} style={{marginTop:32}}><h2>{section.title}</h2><div style={{whiteSpace:"pre-line"}}>{section.body}</div></section>)}</article></main>;
+  return (
+    <LegalPage
+      lang="es"
+      title="Aviso de privacidad de SalvaOps"
+      meta={<>Versión 2.0 · En vigor desde el 29 de diciembre de 2026; sustituye a la del 10 de octubre · <a href="/legal/salvaops/privacy">English</a></>}
+      inShort={{
+        title: "Lo esencial",
+        points: [
+          <>SalvaOps corre en tu computadora. Tus proyectos, mensajes, llamadas y contraseñas se guardan ahí: no los recibimos ni podemos verlos.</>,
+          <>No tiene publicidad ni nos informa de cómo lo usas, y no vendemos datos.</>,
+          <>Cuando conectas un servicio, los datos van de tu computadora a ese servicio. Tú eliges cuáles conectas.</>,
+          <>Por un servidor nuestro solo pasa el inicio de sesión de Vercel, Supabase y PlanetScale, y la renovación de esas conexiones. No guarda tus claves.</>,
+          <>Para cualquier cosa sobre tus datos, escribe a <PrivacyMail />.</>,
+        ],
+      }}
+    >
+      <section>
+        <h2>1. Quién responde por tus datos</h2>
+        <p>Lehi Salvador Rangel Cárdenas, persona física que opera con el nombre comercial Salva Systems, es responsable de los datos personales que recibimos por SalvaOps y atiende las solicitudes de privacidad. Domicilio: Indelpro 307, Corredor Industrial, Altamira, Tamaulipas, México. Correo: <PrivacyMail />.</p>
+        <p>Lo que SalvaOps guarda en tu computadora está bajo tu control y no llega a nosotros, así que tampoco podemos consultarlo ni borrarlo por ti. Si con SalvaOps tratas datos de otras personas, como los clientes de una base de datos o alguien a quien llamas, tú decides para qué se usan y te corresponde cumplir la ley ante ellas.</p>
+      </section>
+
+      <section>
+        <h2>2. Qué datos maneja SalvaOps en tu computadora</h2>
+        <p>Depende de lo que actives. Nada de esta tabla se nos envía, salvo lo que explica el apartado 3.</p>
+        <LegalTable
+          columns={["Datos", "Para qué", "A dónde salen", "Cuánto se guardan"]}
+          rows={[
+            ["Cuentas de desarrollo", <>Nombre e identificador de tu cuenta u organización, permisos, recursos que eliges y claves de acceso, para trabajar en ellos.</>, <>Al servicio que conectas: GitHub, Vercel, Supabase, Cloudflare o PlanetScale.</>, <>Las claves, cifradas. Al quitar la cuenta quedan inutilizadas.</>],
+            ["Cuentas de inteligencia artificial", <>La sesión o la clave de cada herramienta, para que trabajen en tus proyectos.</>, <>Lo que le escribes a una IA y lo que lee de tu proyecto va a su proveedor, como Anthropic, OpenAI o Google.</>, <>Mientras uses esa cuenta en SalvaOps.</>],
+            ["Mensajes de Telegram", <>Tu número para vincularte, tus mensajes, notas de voz y archivos, para que hables con tus proyectos.</>, <>Pasan por Telegram. Una IA lee lo que escribes o dices, ya en texto.</>, <>Los mensajes, con su proyecto. Los archivos y audios, treinta días.</>],
+            ["Llamadas contigo", <>Tu número y tu cuenta de telefonía, para llamarte.</>, <>El sonido pasa por Zadarma y la red telefónica. Si eliges la voz de Google, también por Google.</>, <>No se graban. El texto queda en tu proyecto. Si pides medir una llamada, su grabación se borra sola a los siete días.</>],
+            ["Tu voz", <>Si la registras, cómo suena, para distinguirla de otras en una llamada.</>, <>Lo aprendido, a ningún sitio. Si grabas la lectura por Telegram, la grabación pasa por Telegram.</>, <>Cifrada, hasta que la borras con un botón.</>],
+            ["Directorio", <>Nombre, número y quién es cada persona a la que quieres que se llame.</>, <>El número va a Zadarma al llamar.</>, <>Hasta que la quitas. El número, cifrado. Lo que contesta, treinta días.</>],
+            ["Baúl", <>Cuentas, contraseñas y tarjetas que decides guardar, para entrar o pagar cuando lo permites.</>, <>Solo a la página donde permites usarlas, una vez cada vez.</>, <>Cifradas, hasta que las quitas.</>],
+            ["Navegador y escritorio de las IAs", <>Las páginas y programas que abren para hacer su trabajo.</>, <>A las páginas que visitan.</>, <>Se borra al cerrar, salvo un perfil que pidas conservar.</>],
+            ["Registros del programa", <>Qué operación se hizo, cuándo y con qué resultado, para poder revisarla.</>, <>A ningún sitio. No contienen claves.</>, <>En tu computadora.</>],
+          ]}
+        />
+      </section>
+
+      <section>
+        <h2>3. Qué datos llegan a nosotros</h2>
+        <LegalTable
+          columns={["De dónde", "Qué recibimos", "Cuánto lo guardamos"]}
+          rows={[
+            ["Inicio de sesión de Vercel, Supabase y PlanetScale", <>El código con el que el servicio confirma tu permiso, un identificador de tu instalación de SalvaOps y las claves que entrega el servicio, cifradas mientras tu computadora las recoge. Para renovar la conexión, tu computadora nos envía lo necesario y no lo guardamos.</>, <>El inicio de sesión caduca a los quince minutos y su resultado a los cinco. Todo se borra en menos de dos horas. La dirección IP se usa un momento para frenar abusos.</>],
+            ["Registros técnicos de ese servicio", <>Datos técnicos de cada petición, como la hora, la operación y el resultado; pueden incluir la dirección IP. No incluyen códigos, claves ni los datos de tus cuentas.</>, <>Tres días.</>],
+            ["Correos que nos escribes", <>Tu dirección, lo que nos cuentas y lo que adjuntas.</>, <>Mientras se atiende tu asunto y el tiempo que exija la ley.</>],
+            ["Estas páginas", <>Datos técnicos de la visita, como la dirección IP y la página pedida, que registra quien las aloja.</>, <>Lo que establece ese proveedor.</>],
+          ]}
+        />
+        <p>GitHub y Cloudflare se conectan directamente desde tu computadora. En ningún caso recibimos la contraseña de tus cuentas.</p>
+      </section>
+
+      <section>
+        <h2>4. Para qué los usamos</h2>
+        <ul>
+          <li>Completar y renovar el inicio de sesión en los servicios que conectas.</li>
+          <li>Contestarte y darte soporte.</li>
+          <li>Proteger el servicio de abusos y corregir fallos.</li>
+          <li>Cumplir obligaciones legales.</li>
+        </ul>
+        <p>Todas son necesarias para darte el servicio. No hay finalidades secundarias: no hacemos publicidad, no elaboramos perfiles y no vendemos datos.</p>
+      </section>
+
+      <section>
+        <h2>5. Con quién se comparten</h2>
+        <h3>Los servicios que tú conectas</h3>
+        <p>Reciben lo necesario para hacer lo que pides y lo tratan según sus propias políticas. Consúltalas antes de conectarlos.</p>
+        <h3>Quienes nos prestan un servicio</h3>
+        <p>Tratan datos por encargo nuestro: Cloudflare aloja el servicio de inicio de sesión; Vercel, estas páginas; ImprovMX reenvía el correo y Microsoft Outlook lo recibe. Por eso nuestra respuesta puede llegarte desde otra dirección. Algunos están fuera de México.</p>
+        <h3>Nadie más</h3>
+        <p>No transferimos tus datos a terceros para sus propios fines. Si algún día hiciera falta, te lo diríamos y te pediríamos permiso cuando la ley lo exija. Sin pedírtelo, solo los entregaríamos en los casos que la ley permite, como la orden de una autoridad competente.</p>
+      </section>
+
+      <section>
+        <h2>6. Tu voz, tus tarjetas y otros datos delicados</h2>
+        <p><strong>Tu voz.</strong> Cómo suena puede identificarte, y lo tratamos como dato sensible. Solo se aprende si tú grabas la lectura que lo pide. La grabación se destruye, lo aprendido queda cifrado en tu computadora y no viaja en los respaldos. Que una voz coincida no autoriza nada.</p>
+        <p><strong>Contraseñas y tarjetas.</strong> Se cifran en tu computadora, y SalvaOps no se las da a ninguna IA: las escribe directamente en la página que permitiste. Si las mandas por Telegram, pasan por sus servidores antes de llegar a SalvaOps, que borra el mensaje del chat al recibirlo.</p>
+        <p>No te pedimos datos sobre tu salud, tus creencias, tus opiniones políticas ni otros datos sensibles. Si tus proyectos los contienen, su tratamiento depende de ti.</p>
+      </section>
+
+      <section>
+        <h2>7. Si SalvaOps te llamó de parte de alguien</h2>
+        <p>La llamada la permitió la persona que usa SalvaOps, y al empezar se te dice que hablas con una inteligencia artificial, de parte de quién llama y que va a tomar nota. No se graba el sonido. Lo que dices queda por escrito en la computadora de esa persona, y se borra a los treinta días. Nosotros no lo recibimos: para corregirlo, borrarlo o que no te vuelvan a llamar, díselo a ella o en la misma llamada.</p>
+      </section>
+
+      <section>
+        <h2>8. Cómo los protegemos</h2>
+        <p>En tu computadora, las claves se cifran con la protección de Windows. En el servicio de inicio de sesión, lo que se guarda va cifrado y caduca en minutos. Ningún sistema es infalible, así que cuida también tu equipo y tus cuentas. Si un fallo de seguridad nuestro afectara de forma importante tus derechos, te avisaríamos de inmediato para que puedas defenderlos.</p>
+      </section>
+
+      <section>
+        <h2>9. Cómo borrarlos</h2>
+        <ul>
+          <li><strong>Una cuenta conectada:</strong> quítala en SalvaOps y sus claves dejan de servir ahí. Para anular el permiso del todo, quítalo también en la página de ese servicio.</li>
+          <li><strong>Tu voz, un contacto o algo del Baúl:</strong> desde SalvaOps, cuando quieras.</li>
+          <li><strong>Todo lo de tu computadora:</strong> desinstalar SalvaOps no borra tus datos, por si vuelves a instalarlo. Para eliminarlos, borra después sus carpetas. Si necesitas ayuda, escríbenos.</li>
+          <li><strong>Lo que nos hayas escrito:</strong> pídelo a <PrivacyMail />.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>10. Tus derechos</h2>
+        <p>Puedes pedir acceso a tus datos, corregirlos, cancelarlos u oponerte a su uso (derechos ARCO), retirar tu consentimiento o limitar cómo los usamos. Es gratuito. Escribe a <PrivacyMail /> con:</p>
+        <ul>
+          <li>tu nombre y un medio para contestarte;</li>
+          <li>un documento que acredite tu identidad o que representas a esa persona;</li>
+          <li>qué derecho quieres ejercer y sobre qué datos;</li>
+          <li>cualquier cosa que ayude a encontrarlos.</li>
+        </ul>
+        <p>Te contestamos en un máximo de veinte días hábiles y, si procede, lo hacemos efectivo en los quince días hábiles siguientes. Cada plazo puede ampliarse una sola vez, por un periodo igual, si el caso lo justifica. Retirar el consentimiento no cambia lo que ya se hizo con él.</p>
+        <p>Si no te contestamos o no estás de acuerdo con la respuesta, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno: dentro de los quince días hábiles siguientes a nuestra respuesta o, si no la recibiste, desde que venza el plazo.</p>
+      </section>
+
+      <section>
+        <h2>11. Cookies</h2>
+        <p>Estas páginas no usan cookies ni herramientas de seguimiento.</p>
+      </section>
+
+      <section>
+        <h2>12. Cambios a este aviso</h2>
+        <p>Publicamos aquí cada versión con su fecha. Si un cambio es importante, lo avisaremos también por los medios de contacto que tengamos contigo, y te pediremos permiso cuando la ley lo exija.</p>
+        <p>Consulta también los <a href="/legal/salvaops/eula">Términos de uso y licencia de SalvaOps</a>.</p>
+      </section>
+    </LegalPage>
+  );
 }

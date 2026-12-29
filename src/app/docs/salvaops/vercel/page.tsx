@@ -32,7 +32,7 @@ const sections = [
   },
   {
     title: "7. Datos y privacidad",
-    body: <><p>Las credenciales de la cuenta se guardan en el Broker y el Vault locales de Windows. En la autorización guiada, el relay procesa temporalmente el callback y el intercambio del código con Vercel. El resultado sellado queda disponible hasta cinco minutos; si no se recoge, un barrido diario lo elimina después de superar dos horas.</p><p>Consulta la <a href="/legal/salvaops/privacidad">Política de privacidad de SalvaOps</a> para conocer el tratamiento de datos.</p></>,
+    body: <><p>Las credenciales de la cuenta se guardan en el Broker y el Vault locales de Windows. En la autorización guiada, el relay procesa temporalmente el callback y el intercambio del código con Vercel. El resultado sellado queda disponible hasta cinco minutos y se borra en menos de dos horas.</p><p>Consulta el <a href="/legal/salvaops/privacidad">Aviso de privacidad de SalvaOps</a> para conocer el tratamiento de datos.</p></>,
   },
   {
     title: "8. Desconectar y revocar",
