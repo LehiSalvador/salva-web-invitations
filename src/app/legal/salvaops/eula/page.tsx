@@ -1,45 +1,123 @@
 import type { Metadata } from "next";
+import { LegalPage, PrivacyMail, SupportMail } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Acuerdo de licencia de usuario final de SalvaOps | Salva Systems",
-  description: "Acuerdo de licencia de usuario final de SalvaOps y condiciones de sus integraciones.",
+  title: "Términos de uso y licencia de SalvaOps",
+  description: "Qué puedes hacer con SalvaOps, qué responsabilidades tienes y qué ofrece Salva Systems.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/legal/salvaops/eula", languages: { es: "/legal/salvaops/eula", en: "/legal/salvaops/terms" } },
 };
 
-const sections = [
-  { title: "2.1. Identificación y aceptación", body: <>Este Acuerdo de licencia de usuario final (el «Acuerdo») regula la instalación y utilización del software SalvaOps y, cuando corresponda, de sus conexiones con servicios externos, incluida su integración con Vercel. El proveedor de SalvaOps y parte licenciante es Lehi Salvador Rangel Cárdenas, que opera bajo el nombre comercial Salva Systems («Salva Systems» o «el Licenciante»). Correo de soporte: <a href="mailto:soporte@salvasystems.site">soporte@salvasystems.site</a>.
-
-Al instalar o utilizar SalvaOps o autorizar una integración asociada, la persona usuaria reconoce que tuvo acceso a este Acuerdo. Cuando la legislación aplicable exija una aceptación expresa, esta se solicitará mediante el mecanismo correspondiente. Si utiliza el software por cuenta de una organización, declara contar con autorización suficiente para vincular los recursos y cuentas de dicha organización.</> },
-  { title: "2.2. Objeto de la licencia", body: <>SalvaOps es una herramienta de apoyo al desarrollo y la operación de proyectos de software. Su alcance puede incluir organizar Projects, vincular cuentas y recursos de proveedores, gestionar credenciales mediante mecanismos protegidos y habilitar operaciones sujetas a permisos y configuraciones definidos por la persona usuaria. La disponibilidad depende de la versión y configuración efectivamente entregadas. Desde el 11 de octubre de 2026, las autorizaciones OAuth de Vercel y Supabase están disponibles mediante el relay OAuth de SalvaOps, alojado en Vercel; el tratamiento de datos de ese componente se describe en la Política de privacidad.
-
-El Licenciante concede a la persona usuaria una licencia limitada, no exclusiva, no transferible y revocable en los supuestos legal y contractualmente procedentes, para utilizar SalvaOps conforme a su documentación, al alcance del servicio realmente suministrado y a las condiciones comerciales expresamente comunicadas, cuando existan. La licencia no transmite la propiedad intelectual del software, del código fuente ni de las marcas.</> },
-  { title: "2.3. Cuentas conectadas y autorización", body: <>Para conectar GitHub, Vercel, Supabase u otros servicios, la persona usuaria debe ser titular de la cuenta correspondiente o contar con autorización suficiente de su titular. Las operaciones disponibles dependen de los permisos concedidos, de los recursos asociados al Project, de las políticas de SalvaOps y de las condiciones del proveedor externo.
-
-Conectar una cuenta no autoriza automáticamente a ejecutar toda clase de operación. SalvaOps puede requerir permisos adicionales para determinadas funciones, especialmente las que modifiquen producción, cambien credenciales o afecten recursos ajenos al alcance previamente concedido. La persona usuaria puede revocar autorizaciones en SalvaOps o directamente en el proveedor, sujeto a las capacidades técnicas efectivamente disponibles.</> },
-  { title: "2.4. Responsabilidades de la persona usuaria", body: <><p>La persona usuaria se compromete a:</p><ul><li>Utilizar únicamente repositorios, cuentas, organizaciones, bases de datos, proyectos y entornos a los que tenga derecho de acceso.</li><li>Proteger el acceso a su equipo, sus sesiones y los métodos de recuperación de sus proveedores.</li><li>Revisar el alcance de permisos y destinos antes de autorizar operaciones sensibles o de producción.</li><li>Mantener copias de seguridad y procedimientos de recuperación apropiados para los recursos que administra.</li><li>Respetar las leyes y las condiciones vigentes de GitHub, Vercel, Supabase y cualquier otro proveedor conectado.</li><li>Abstenerse de utilizar el software para vulnerar sistemas, obtener acceso no autorizado, divulgar secretos ajenos o incumplir derechos de terceros.</li></ul></> },
-  { title: "2.5. Integraciones y servicios de terceros", body: <>Los proveedores externos operan bajo sus propios contratos, políticas de privacidad, disponibilidad, cuotas y condiciones técnicas. Salva Systems no controla las decisiones de autorización, los bloqueos, los tiempos de respuesta ni la continuidad de sus servicios. Un permiso o funcionalidad disponible en un momento determinado puede modificarse o retirarse por el proveedor.
-
-Las integraciones solo deberán solicitar y utilizar los alcances que correspondan a las funciones efectivamente habilitadas. Una conexión exitosa no garantiza que estén permitidas todas las operaciones de lectura, escritura, despliegue o administración.</> },
-  { title: "2.6. Credenciales y seguridad", body: <>SalvaOps está diseñado para reducir la exposición innecesaria de credenciales de control a agentes y herramientas de desarrollo. Sin embargo, el nivel de protección efectivo depende de la versión, configuración, sistema operativo, permisos y servicios conectados. La persona usuaria no debe interpretar el uso de SalvaOps como garantía absoluta frente a malware, cuentas comprometidas, fallas del equipo, configuraciones incorrectas o acceso no autorizado a terceros.
-
-Las credenciales y los permisos deben administrarse por los canales autorizados de la aplicación y del proveedor. Está prohibido utilizar el producto para extraer secretos o eludir las restricciones de acceso de otras personas o servicios.</> },
-  { title: "2.7. Actualizaciones, disponibilidad y cambios", body: <>El software y sus integraciones pueden recibir actualizaciones de seguridad, compatibilidad y funcionalidad. Cuando una actualización altere de manera material la forma de utilizar datos o permisos, se informará mediante los medios razonablemente disponibles y se solicitarán las autorizaciones adicionales exigidas por la ley o por el proveedor.
-
-SalvaOps puede encontrarse en desarrollo, evaluación o disponibilidad limitada. Las funcionalidades no habilitadas o expresamente identificadas como experimentales no se consideran garantizadas para producción. Los términos de servicio, soporte, pago, cancelación o nivel de disponibilidad que no estén expresamente contratados no se presumen incluidos.</> },
-  { title: "2.8. Propiedad intelectual", body: <>SalvaOps, sus interfaces, textos, marcas, componentes y documentación pertenecen a sus titulares respectivos. Los proyectos, archivos y contenidos que la persona usuaria incorpora o conecta continúan perteneciendo a sus titulares. Este Acuerdo no otorga a Salva Systems propiedad sobre el código o los datos del usuario por el solo hecho de vincularlos al producto.</> },
-  { title: "2.9. Suspensión o terminación", body: <>La persona usuaria puede dejar de utilizar el software y desconectar las integraciones conforme a las funciones disponibles. El Licenciante podrá restringir el acceso a servicios que opere directamente cuando resulte razonablemente necesario por motivos de seguridad, uso no autorizado, incumplimiento material o requerimiento legal, con observancia de las leyes aplicables.
-
-La desconexión de SalvaOps no equivale necesariamente a la revocación automática de autorizaciones emitidas por un proveedor externo; cuando corresponda, la persona usuaria podrá revocarlas desde el panel del proveedor. Las condiciones relativas a conservación o eliminación de información personal se describen en la <a href="/legal/salvaops/privacidad">Política de privacidad de SalvaOps</a>.</> },
-  { title: "2.10. Garantías y responsabilidad", body: <>En la medida permitida por la legislación aplicable, el software se proporciona conforme a las capacidades y condiciones informadas en su documentación, sin promesa de que un servicio externo opere sin interrupciones, errores o cambios de API. Ninguna disposición de este Acuerdo excluye garantías, derechos de consumidores o responsabilidades que legalmente no puedan limitarse.
-
-La persona usuaria mantiene control y responsabilidad sobre las decisiones de negocio y las autorizaciones que concede a repositorios, datos y entornos. La existencia de automatización o asistentes de IA no constituye por sí misma confirmación de que un cambio remoto se haya aplicado correctamente; los resultados deben verificarse con los mecanismos del producto y de los proveedores.</> },
-  { title: "2.11. Privacidad", body: <>El tratamiento de información personal relacionado con SalvaOps y sus integraciones se rige por la <a href="/legal/salvaops/privacidad">Política de privacidad de SalvaOps</a>.</> },
-  { title: "2.12. Ley aplicable, derechos y contacto", body: <>Este Acuerdo se interpretará conforme a la legislación aplicable al Licenciante y a la persona usuaria, sin privar a esta última de normas imperativas de protección al consumidor, privacidad u otros derechos irrenunciables que resulten aplicables. Los mecanismos legales de reclamación y jurisdicción se determinarán conforme a dichas normas y a los contratos válidamente celebrados.
-
-Consultas de licencia y soporte: <a href="mailto:soporte@salvasystems.site">soporte@salvasystems.site</a>.</> },
-  { title: "2.13. Modificaciones del Acuerdo", body: <>Si el Acuerdo se actualiza de forma relevante, se publicará una nueva versión con su fecha de entrada en vigor. Las modificaciones no tendrán efectos retroactivos cuando ello esté prohibido por la legislación aplicable. Si es necesario, se solicitará una nueva aceptación.</> },
-];
-
 export default function EulaPage() {
-  return <main style={{maxWidth: "860px", margin: "0 auto", padding: "64px 24px", color: "#24231f", background: "#f5f2ea", fontFamily: "Arial, sans-serif", lineHeight: 1.7}}><a href="https://www.salvasystems.site" style={{color:"inherit"}}>Salva Systems</a><article><p>SalvaOps · Versión 1.0</p><h1>Acuerdo de licencia de usuario final de SalvaOps y condiciones de su integración con Vercel</h1><p>Fecha de entrada en vigor: 10 de octubre de 2026.</p><p>Este acuerdo regula la licencia de SalvaOps. Consulta también la <a href="/legal/salvaops/privacidad">Política de privacidad</a>.</p>{sections.map(section => <section key={section.title} style={{marginTop:32}}><h2>{section.title}</h2><div style={{whiteSpace:"pre-line"}}>{section.body}</div></section>)}</article></main>;
+  return (
+    <LegalPage
+      lang="es"
+      title="Términos de uso y licencia de SalvaOps"
+      meta={<>Versión 2.0 · En vigor desde el 29 de diciembre de 2026; sustituye a la del 10 de octubre · <a href="/legal/salvaops/terms">English</a></>}
+      inShort={{
+        title: "Lo esencial",
+        points: [
+          <>Tú decides qué conectas a SalvaOps, qué permites y qué publicas.</>,
+          <>Las inteligencias artificiales que trabajan con SalvaOps pueden equivocarse. Revisa lo importante y ten copias de seguridad.</>,
+          <>Los servicios que conectas tienen sus propias reglas y precios, y te cobran ellos.</>,
+          <>Úsalo solo con cuentas, proyectos y datos sobre los que tengas derecho.</>,
+        ],
+      }}
+    >
+      <section>
+        <h2>1. Quiénes somos y qué aceptas</h2>
+        <p>SalvaOps es de Lehi Salvador Rangel Cárdenas, que opera con el nombre comercial Salva Systems. Estos términos valen para el programa y para sus conexiones con otros servicios, como SalvaOps Connections. Al instalarlo, usarlo o conectar una cuenta, los aceptas. Si lo haces por una empresa, declaras que puedes decidir por ella.</p>
+        <p>Debes ser mayor de edad para usarlo.</p>
+      </section>
+
+      <section>
+        <h2>2. La licencia</h2>
+        <p>Te damos permiso para instalar y usar SalvaOps en tus proyectos, según su documentación y lo que hayas contratado, si contrataste algo. Es un permiso limitado, no exclusivo y que no puedes pasar a otra persona. No puedes vender el programa, alquilarlo ni repartir copias, y usarlo no te da derechos sobre su código ni sus marcas.</p>
+      </section>
+
+      <section>
+        <h2>3. Las cuentas y servicios que conectas</h2>
+        <ul>
+          <li>Conecta solo cuentas tuyas o que puedas usar con permiso de su titular: GitHub, Vercel, Supabase, Cloudflare, PlanetScale, Telegram, Zadarma, las de inteligencia artificial y cualquier otra.</li>
+          <li>Cada servicio se rige por sus propios términos, y debes cumplirlos. No controlamos su disponibilidad, sus límites ni sus cambios.</li>
+          <li>Puedes quitar una cuenta en SalvaOps cuando quieras. Para anular el permiso del todo, quítalo también en la página de ese servicio.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Lo que hacen las IAs en tu nombre</h2>
+        <p>Cuando das permiso a un proyecto, las inteligencias artificiales pueden trabajar en él sin preguntarte cada paso: cambiar código, publicar, modificar bases de datos o crear recursos, dentro de lo que permitiste. Puedes quitar ese permiso en cualquier momento.</p>
+        <p>Lo que hacen o te dicen puede estar equivocado o incompleto, y no es asesoría legal, médica ni financiera. Comprueba los resultados antes de apoyarte en ellos, sobre todo si afectan a otras personas, a dinero o a un sitio que ya usan tus clientes.</p>
+      </section>
+
+      <section>
+        <h2>5. Costos</h2>
+        <p>Lo que crees o uses en otros servicios, como bases de datos, llamadas o modelos de inteligencia artificial, te lo cobran ellos con sus tarifas. Un precio que veas en SalvaOps es una referencia: el que vale es el del servicio. Revisa tus facturas y pon ahí los límites de gasto que quieras.</p>
+      </section>
+
+      <section>
+        <h2>6. Llamadas y mensajes a otras personas</h2>
+        <p>Si le pides a SalvaOps que llame a alguien, debe ser por un motivo legítimo y a una persona a la que puedas contactar según la ley. No lo uses para publicidad masiva, acoso, cobranza abusiva, engaños ni para hacerte pasar por nadie. SalvaOps avisa siempre de que habla una inteligencia artificial, y no puedes quitar ese aviso.</p>
+        <p>No sirve para llamar a servicios de emergencia.</p>
+      </section>
+
+      <section>
+        <h2>7. Contraseñas y pagos</h2>
+        <p>SalvaOps entra a una cuenta o paga con lo que guardaste en el Baúl solo cuando lo permites, una vez cada vez. Antes de decir que sí, lee en qué página es, para qué y cuánto cuesta: esa autorización es tuya.</p>
+      </section>
+
+      <section>
+        <h2>8. Lo que no puedes hacer</h2>
+        <ul>
+          <li>Entrar en sistemas, cuentas o datos sin permiso, o ayudar a otros a hacerlo.</li>
+          <li>Saltarte los límites, controles o condiciones de otro servicio.</li>
+          <li>Extraer claves, crear programas dañinos o interrumpir servicios ajenos.</li>
+          <li>Violar la privacidad, la propiedad intelectual u otros derechos de alguien.</li>
+          <li>Usarlo para cualquier otra cosa que prohíba la ley.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9. Tu parte en la seguridad</h2>
+        <p>Protege tu computadora, tu teléfono y tus cuentas, porque desde ahí se maneja SalvaOps. Guarda copias de lo que no quieras perder. SalvaOps reduce la exposición de tus claves, pero no te protege de un equipo infectado ni de una cuenta que ya está en manos de otra persona.</p>
+      </section>
+
+      <section>
+        <h2>10. Tus datos y los de otras personas</h2>
+        <p>El <a href="/legal/salvaops/privacidad">Aviso de privacidad</a> explica qué datos se manejan y dónde quedan. Si con SalvaOps tratas datos de otras personas, te toca informarles y cumplir la ley ante ellas.</p>
+      </section>
+
+      <section>
+        <h2>11. De quién es cada cosa</h2>
+        <p>Tus proyectos, archivos y datos son tuyos, y usar SalvaOps no nos da ningún derecho sobre ellos. SalvaOps, su diseño y sus marcas son nuestros. Los componentes de terceros que incluye conservan sus propias licencias.</p>
+      </section>
+
+      <section>
+        <h2>12. Actualizaciones y funciones en prueba</h2>
+        <p>SalvaOps sigue en desarrollo. Podemos corregir, cambiar o retirar funciones, y algunas pueden estar en prueba. Si un cambio afecta de forma importante a tus datos o permisos, te avisaremos y te pediremos la autorización que haga falta. El soporte, los plazos de respuesta o la disponibilidad solo se garantizan si los contrataste expresamente.</p>
+      </section>
+
+      <section>
+        <h2>13. Garantías y responsabilidad</h2>
+        <p>Hasta donde la ley lo permite, SalvaOps se ofrece como está, sin garantizar que funcione sin errores ni interrupciones o que sirva para un fin particular. Tampoco respondemos por las decisiones que tomes con él, por lo que autorices ni por los servicios de otras empresas.</p>
+        <p>Nada de esto limita los derechos que la ley te da como persona consumidora ni una responsabilidad que legalmente no se pueda limitar.</p>
+      </section>
+
+      <section>
+        <h2>14. Cómo termina</h2>
+        <p>Puedes dejar de usar SalvaOps cuando quieras. Nosotros podemos retirar el permiso, o el acceso al servicio que mantenemos para iniciar sesión, si incumples estos términos de forma grave, si lo exige la ley o si hace falta para proteger a alguien. Te avisaremos antes, salvo que esperar cause un daño.</p>
+      </section>
+
+      <section>
+        <h2>15. Ley aplicable y cambios</h2>
+        <p>Se aplican las leyes de México, sin quitarte los derechos que te dé como persona consumidora la ley del lugar donde vives.</p>
+        <p>Publicamos aquí cada versión con su fecha. Un cambio no se aplica hacia atrás y, cuando la ley lo pida, te pediremos aceptarlo de nuevo.</p>
+      </section>
+
+      <section>
+        <h2>16. Contacto</h2>
+        <p>Licencia y soporte: <SupportMail />. Privacidad: <PrivacyMail />.</p>
+      </section>
+    </LegalPage>
+  );
 }
