@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <LegalPage
       lang="es"
       title="Aviso de privacidad de SalvaOps"
-      meta={<>Versión 2.0 · En vigor desde el 29 de diciembre de 2026; sustituye a la del 10 de octubre · <a href="/legal/salvaops/privacy">English</a></>}
+      meta={<>Versión 2.1 · En vigor desde el 30 de diciembre de 2026; sustituye a la 2.0, del 29 de diciembre · <a href="/legal/salvaops/privacy">English</a></>}
       inShort={{
         title: "Lo esencial",
         points: [
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             ["Cuentas de inteligencia artificial", <>La sesión o la clave de cada herramienta, para que trabajen en tus proyectos.</>, <>Lo que le escribes a una IA y lo que lee de tu proyecto va a su proveedor, como Anthropic, OpenAI o Google.</>, <>Mientras uses esa cuenta en SalvaOps.</>],
             ["Mensajes de Telegram", <>Tu número para vincularte, tus mensajes, notas de voz y archivos, para que hables con tus proyectos.</>, <>Pasan por Telegram. Una IA lee lo que escribes o dices, ya en texto.</>, <>Los mensajes, con su proyecto. Los archivos y audios, treinta días.</>],
             ["Llamadas contigo", <>Tu número y tu cuenta de telefonía, para llamarte.</>, <>El sonido pasa por Zadarma y la red telefónica. Si eliges la voz de Google, también por Google.</>, <>No se graban. El texto queda en tu proyecto. Si pides medir una llamada, su grabación se borra sola a los siete días.</>],
-            ["Tu voz", <>Si la registras, cómo suena, para distinguirla de otras en una llamada.</>, <>Lo aprendido, a ningún sitio. Si grabas la lectura por Telegram, la grabación pasa por Telegram.</>, <>Cifrada, hasta que la borras con un botón.</>],
+            ["Tu voz", <>Si la registras, cómo suena, para distinguirla de otras en una llamada. Si lo permites, se afina con tus llamadas.</>, <>Lo aprendido, a ningún sitio. Si grabas la lectura por Telegram, la grabación pasa por Telegram.</>, <>Cifrada, hasta que la borras con un botón.</>],
             ["Directorio", <>Nombre, número y quién es cada persona a la que quieres que se llame.</>, <>El número va a Zadarma al llamar.</>, <>Hasta que la quitas. El número, cifrado. Lo que contesta, treinta días.</>],
             ["Baúl", <>Cuentas, contraseñas y tarjetas que decides guardar, para entrar o pagar cuando lo permites.</>, <>Solo a la página donde permites usarlas, una vez cada vez.</>, <>Cifradas, hasta que las quitas.</>],
             ["Navegador y escritorio de las IAs", <>Las páginas y programas que abren para hacer su trabajo.</>, <>A las páginas que visitan.</>, <>Se borra al cerrar, salvo un perfil que pidas conservar.</>],
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
 
       <section>
         <h2>6. Tu voz, tus tarjetas y otros datos delicados</h2>
-        <p><strong>Tu voz.</strong> Cómo suena puede identificarte, y lo tratamos como dato sensible. Solo se aprende si tú grabas la lectura que lo pide. La grabación se destruye, lo aprendido queda cifrado en tu computadora y no viaja en los respaldos. Que una voz coincida no autoriza nada.</p>
+        <p><strong>Tu voz.</strong> Cómo suena puede identificarte, y lo tratamos como dato sensible. Solo se aprende si tú grabas la lectura que lo pide. Si además lo permites, se afina con tus propias llamadas: de ellas se guardan números que la describen, nunca el sonido, y lo apagas cuando quieras. La grabación de la lectura se destruye, lo aprendido queda cifrado en tu computadora y no viaja en los respaldos. Que una voz coincida no autoriza nada.</p>
         <p><strong>Contraseñas y tarjetas.</strong> Se cifran en tu computadora, y SalvaOps no se las da a ninguna IA: las escribe directamente en la página que permitiste. Si las mandas por Telegram, pasan por sus servidores antes de llegar a SalvaOps, que borra el mensaje del chat al recibirlo.</p>
         <p>No te pedimos datos sobre tu salud, tus creencias, tus opiniones políticas ni otros datos sensibles. Si tus proyectos los contienen, su tratamiento depende de ti.</p>
       </section>

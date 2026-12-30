@@ -13,7 +13,7 @@ export default function PrivacyPageInEnglish() {
     <LegalPage
       lang="en"
       title="SalvaOps privacy notice"
-      meta={<>Version 2.0 · In force since December 29, 2026; it replaces the one of October 10 · Translation: the <a href="/legal/salvaops/privacidad" hrefLang="es">Spanish text</a> prevails</>}
+      meta={<>Version 2.1 · In force since December 30, 2026; it replaces 2.0, of December 29 · Translation: the <a href="/legal/salvaops/privacidad" hrefLang="es">Spanish text</a> prevails</>}
       inShort={{
         title: "In short",
         points: [
@@ -41,7 +41,7 @@ export default function PrivacyPageInEnglish() {
             ["AI accounts", <>The session or key of each tool, so that it can work on your projects.</>, <>What you write to an AI, and what it reads of your project, goes to its provider, such as Anthropic, OpenAI or Google.</>, <>While you use that account in SalvaOps.</>],
             ["Telegram messages", <>Your number to pair you, your messages, voice notes and files, so that you can talk with your projects.</>, <>They go through Telegram. An AI reads what you write or say, already as text.</>, <>Messages, with their project. Files and audio, thirty days.</>],
             ["Calls with you", <>Your number and your telephony account, to call you.</>, <>The sound goes through Zadarma and the telephone network. If you choose Google&apos;s voice, also through Google.</>, <>They are not recorded. The text stays in your project. If you ask for a call to be measured, its recording deletes itself after seven days.</>],
-            ["Your voice", <>If you register it, how it sounds, to tell it apart from others on a call.</>, <>What is learnt goes nowhere. If you record the reading on Telegram, the recording goes through Telegram.</>, <>Encrypted, until you delete it with a button.</>],
+            ["Your voice", <>If you register it, how it sounds, to tell it apart from others on a call. If you allow it, it is refined with your calls.</>, <>What is learnt goes nowhere. If you record the reading on Telegram, the recording goes through Telegram.</>, <>Encrypted, until you delete it with a button.</>],
             ["Directory", <>Name, number and who each person is that you want to be called.</>, <>The number goes to Zadarma when calling.</>, <>Until you remove them. The number is encrypted. What they answer, thirty days.</>],
             ["Vault", <>Accounts, passwords and cards you decide to keep, to sign in or pay when you allow it.</>, <>Only to the page where you allow their use, once each time.</>, <>Encrypted, until you remove them.</>],
             ["The AIs' browser and desktop", <>The pages and programs they open to do their work.</>, <>To the pages they visit.</>, <>Deleted on closing, except a profile you ask to keep.</>],
@@ -87,7 +87,7 @@ export default function PrivacyPageInEnglish() {
 
       <section>
         <h2>6. Your voice, your cards and other delicate data</h2>
-        <p><strong>Your voice.</strong> How it sounds can identify you, and we treat it as sensitive data. It is learnt only if you record the reading that asks for it. The recording is destroyed; what was learnt stays encrypted on your computer and is not part of backups. A voice that matches authorizes nothing.</p>
+        <p><strong>Your voice.</strong> How it sounds can identify you, and we treat it as sensitive data. It is learnt only if you record the reading that asks for it. If you also allow it, it is refined with your own calls: what is kept of them is numbers that describe it, never the sound, and you turn it off whenever you want. The recording of the reading is destroyed; what was learnt stays encrypted on your computer and is not part of backups. A voice that matches authorizes nothing.</p>
         <p><strong>Passwords and cards.</strong> They are encrypted on your computer, and SalvaOps gives them to no AI: it writes them directly in the page you allowed. If you send them on Telegram, they go through its servers before they reach SalvaOps, which deletes the message from the chat when it receives it.</p>
         <p>We do not ask for data about your health, beliefs, political opinions or other sensitive data. If your projects contain it, how it is processed is up to you.</p>
       </section>
